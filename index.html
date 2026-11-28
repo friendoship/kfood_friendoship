@@ -8669,7 +8669,7 @@ function multiMqtt(lib,opts){const H={};const on=(ev,f,once)=>{(H[ev]=H[ev]||[])
 /* 계정 백업은 서버별로 따로 저장해야 하므로 원래 연결 사용 */
 accConn=function(url,lib){return new Promise(ok=>{let c;const fn=lib.__rawConnect||lib.connect;try{c=fn.call(lib,url,{clientId:'kffa_'+Math.random().toString(36).slice(2,10),clean:true,connectTimeout:5000,reconnectPeriod:0})}catch(e){ok(null);return}const t=setTimeout(()=>{try{c.end(true)}catch(e){}ok(null)},6500);c.once('connect',()=>{clearTimeout(t);ok(c)});c.once('error',()=>{clearTimeout(t);try{c.end(true)}catch(e){}ok(null)})})};
 /* ② 최신 버전 자동 적용 (카톡·사파리가 예전 화면을 기억해도) */
-const KFF_BUILD='20261128142437';
+const KFF_BUILD='20261128143044';
 async function checkBuild(){try{if(!/github\.io/.test(location.host))return;const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.b||j.b===KFF_BUILD)return;
   const safe=()=>!(typeof G!=='undefined'&&G&&G.running)&&!document.getElementById('dlv')&&!(typeof M3!=='undefined'&&M3)&&!window.LIVE_ON&&!document.querySelector('.veil');
   const go=()=>{try{save()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.includes('?')?'&':'?')+'v='+j.b)};
@@ -9116,11 +9116,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* V56 — 실제 동네 가게 추가 (기존 단계는 그대로 + 뒤에 추가 · 「새 가게 열기」에서 바로 열 수도 있어요) */
 const LOCAL_SHOPS={
  bomun:[['카페 뮬','카페','cup','뮬 바리스타','coffee cream bake',[['☕','뮬 아메리카노',5000,'coffee ice'],['🥛','뮬 카페라떼',5500,'coffee cream'],['🍰','뮬 시그니처 케이크',7500,'bake cream fruit']],1400000],
-  ['밀거래','빵집','paperbag','밀거래 제빵사','dough bake bread',[['🥐','밀거래 소금빵',3800,'dough bake'],['🍞','밀거래 캄파뉴',7000,'dough bake bread'],['🥪','밀거래 샌드위치',8500,'bread veg egg']],1600000],
+  ['밀거래','덮밥·돈가스','bowl','밀거래 사장','rice fish sauce soy pork fry kimchi',[['🍣','연어덮밥',13000,'rice fish sauce'],['🍱','간장 연어덮밥',14000,'rice fish soy'],['🍛','김치돈가스',11000,'pork fry kimchi']],1600000],
   ['커피날에','카페','cup','커피날에 바리스타','coffee cream sugar',[['☕','핸드드립 커피',6000,'coffee sugar'],['🍮','아인슈페너',6500,'coffee cream sugar'],['🧊','콜드브루',5500,'coffee ice']],1500000],
   ['불타는소금구이','고깃집','grill','소금구이 사장','pork grill lettuce',[['🥓','불타는 소금구이',16000,'pork grill'],['🥩','항정살 소금구이',19000,'pork grill lettuce'],['🍲','된장찌개',7000,'tofu boil veg']],2200000]],
- yeomchang:[['봄담아 등촌점','한식','bowl','봄담아 사장','rice veg egg',[['🍚','봄담아 정식',11000,'rice veg egg'],['🥗','제철 나물 비빔밥',10000,'rice veg red'],['🍲','봄담아 된장찌개',9000,'tofu boil veg']],1600000],
-  ['퐁퐁','디저트','basket','퐁퐁 사장','bake cream fruit',[['🧁','퐁퐁 컵케이크',5000,'bake cream'],['🍓','딸기 크림 퐁퐁',6500,'bake cream fruit'],['🧋','퐁퐁 밀크티',5500,'ice cream sugar']],1400000],
+ yeomchang:[['봄담아 등촌점','샤브샤브','bowl','봄담아 사장','beef boil mala mush soy fish veg',[['🌶️','마라 샤브샤브',16000,'beef boil mala'],['🍲','된장 샤브샤브',15000,'beef boil mush'],['🥢','간장 샤브샤브',15000,'beef boil soy'],['🐟','멸치육수 샤브샤브',15000,'beef boil fish veg']],1600000],
+  ['퐁퐁','프랑스 빵집','paperbag','퐁퐁 파티시에','dough egg choco bake cream',[['🥧','에그타르트',4000,'dough egg bake'],['🥐','뺑오쇼콜라',4500,'dough choco bake'],['🥐','크루아상',3800,'dough cream bake']],1400000],
   ['프렌치쪽갈비 등촌역점','쪽갈비','grill','쪽갈비 사장','pork grill sauce cheese',[['🍖','프렌치 쪽갈비',17000,'pork grill sauce'],['🧀','치즈 쪽갈비',19000,'pork grill sauce cheese'],['🍙','주먹밥',4000,'rice seaweed']],2200000]]};
 const LOC_COL=[['#6bb7ef','#2f3d66'],['#c9a27a','#4a2e22'],['#2fb37a','#1f4f38'],['#e8434f','#2a2630']];
 (function(){Object.entries(LOCAL_SHOPS).forEach(([id,L])=>{const d=DIST.find(x=>x.id===id);if(!d||d.stages.some(s=>s.local))return;const top=d.stages[2]||d.stages[d.stages.length-1];
