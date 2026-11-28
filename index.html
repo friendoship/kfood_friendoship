@@ -1812,7 +1812,7 @@ function animal(o){
   if(sp==='cat'||sp==='fox'||sp==='tiger'){[-1,1].forEach(s=>{const e=mesh(g.cone,fur,.25*s,.38,0,.13,.22,.1,head);e.rotation.z=-.35*s;const i=mesh(g.cone,mat('#ffb3c6'),.25*s,.37,.03,.07,.14,.05,head);i.rotation.z=-.35*s})}
   if(sp==='rabbit'){[-1,1].forEach(s=>{const e=mesh(g.ball,fur,.14*s,.58,-.02,.09,.28,.06,head);e.rotation.z=-.15*s;mesh(g.ball,mat('#ffb3c6'),.14*s,.58,.03,.05,.2,.02,head).rotation.z=-.15*s})}
   if(sp==='bear'||sp==='panda'||sp==='raccoon'||sp==='hamster'){[-1,1].forEach(s=>mesh(g.ball,sp==='panda'?dark:fur,.29*s,.3,-.02,.12,.12,.07,head))}
-  if(sp==='dog'){[-1,1].forEach(s=>{const e=mesh(g.ball,mat(o.fur==='#f6efe4'?'#c9a27a':'#8a5a3c'),.38*s,.02,0,.1,.24,.08,head);e.rotation.z=.25*s})}
+  if(sp==='dog'){[-1,1].forEach(s=>{const e=mesh(g.ball,mat(o.earC||(o.fur==='#f6efe4'?'#c9a27a':'#8a5a3c')),.38*s,.02,0,.1,.24,.08,head);e.rotation.z=.25*s})}
   if(sp==='pig'){[-1,1].forEach(s=>{const e=mesh(g.cone,fur,.22*s,.36,.08,.1,.14,.06,head);e.rotation.set(.5,0,-.4*s)})}
   // face
   if(sp==='panda'||sp==='raccoon')[-1,1].forEach(s=>{const p=mesh(g.ball,dark,.15*s,-.02,.31,.11,.13,.08,head);p.rotation.z=.4*s});
@@ -8669,7 +8669,7 @@ function multiMqtt(lib,opts){const H={};const on=(ev,f,once)=>{(H[ev]=H[ev]||[])
 /* 계정 백업은 서버별로 따로 저장해야 하므로 원래 연결 사용 */
 accConn=function(url,lib){return new Promise(ok=>{let c;const fn=lib.__rawConnect||lib.connect;try{c=fn.call(lib,url,{clientId:'kffa_'+Math.random().toString(36).slice(2,10),clean:true,connectTimeout:5000,reconnectPeriod:0})}catch(e){ok(null);return}const t=setTimeout(()=>{try{c.end(true)}catch(e){}ok(null)},6500);c.once('connect',()=>{clearTimeout(t);ok(c)});c.once('error',()=>{clearTimeout(t);try{c.end(true)}catch(e){}ok(null)})})};
 /* ② 최신 버전 자동 적용 (카톡·사파리가 예전 화면을 기억해도) */
-const KFF_BUILD='20261128142317';
+const KFF_BUILD='20261128142437';
 async function checkBuild(){try{if(!/github\.io/.test(location.host))return;const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.b||j.b===KFF_BUILD)return;
   const safe=()=>!(typeof G!=='undefined'&&G&&G.running)&&!document.getElementById('dlv')&&!(typeof M3!=='undefined'&&M3)&&!window.LIVE_ON&&!document.querySelector('.veil');
   const go=()=>{try{save()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.includes('?')?'&':'?')+'v='+j.b)};
@@ -9133,7 +9133,7 @@ const LOC_COL=[['#6bb7ef','#2f3d66'],['#c9a27a','#4a2e22'],['#2fb37a','#1f4f38']
 
 /* 실제 동네 가게 → 동네 산책에 동물 사장님 가게로 */
 try{const SPC=['cat','dog','bear','rabbit','fox','hamster','panda'];Object.entries(LOCAL_SHOPS).forEach(([id,L])=>{ANI[id]=ANI[id]||[];L.forEach((x,j)=>{const [ko,lab,ves,ot,tl,menus]=x;if(ANI[id].some(a=>a.shop===ko||(a.n||'').includes(ko)))return;const m=menus[0];
-  if(ko==='카페 뮬'){ANI[id].push(AQ('카페 뮬 쵸파','dog','#8a5a3a',ko,m[0],m[1],m[2],'#3f8a6a','sweet','멍! 카페 뮬 마스코트 쵸파예요 🐾 뮬 아메리카노 맛있어요~','쓰다듬어 주면 꼬리 흔들어요! 케이크도 있어요'));return}
+  if(ko==='카페 뮬'){const ch=AQ('카페 뮬 쵸파','dog','#8a5a3a',ko,m[0],m[1],m[2],'#3f8a6a','sweet','멍! 카페 뮬 마스코트 쵸파예요 🐾 뮬 아메리카노 맛있어요~','쓰다듬어 주면 꼬리 흔들어요! 케이크도 있어요');ch.earC='#4a2a18';ANI[id].push(ch);return}
   ANI[id].push(AQ(`${ko} ${['냥','멍','곰','토끼','여우','햄찌','판다'][j%7]} 사장`,SPC[(j+2)%7],['#ffcf8a','#ffffff','#a8754f','#fff4ea','#ff8a3c','#f1e2c4','#ffffff'][(j+2)%7],ko,m[0],m[1],m[2],LOC_COL[j%4][0],'cheer',`📍 ${ko}에 어서 와요! ${m[1]} 맛있어요~`,`${menus.slice(1).map(z=>z[1]).join(', ')}도 있어요!`))})})}catch(e){}
 /* V57 — 안전장치: 망해서 그만두지 않게 최소한은 굴러가게 */
 /* ① 자동 영업: 재고 없을 때는 인건비 안 빠짐 · 순이익이 마이너스면 0 (현금이 줄지 않게) */
