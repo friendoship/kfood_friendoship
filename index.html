@@ -8669,7 +8669,7 @@ function multiMqtt(lib,opts){const H={};const on=(ev,f,once)=>{(H[ev]=H[ev]||[])
 /* 계정 백업은 서버별로 따로 저장해야 하므로 원래 연결 사용 */
 accConn=function(url,lib){return new Promise(ok=>{let c;const fn=lib.__rawConnect||lib.connect;try{c=fn.call(lib,url,{clientId:'kffa_'+Math.random().toString(36).slice(2,10),clean:true,connectTimeout:5000,reconnectPeriod:0})}catch(e){ok(null);return}const t=setTimeout(()=>{try{c.end(true)}catch(e){}ok(null)},6500);c.once('connect',()=>{clearTimeout(t);ok(c)});c.once('error',()=>{clearTimeout(t);try{c.end(true)}catch(e){}ok(null)})})};
 /* ② 최신 버전 자동 적용 (카톡·사파리가 예전 화면을 기억해도) */
-const KFF_BUILD='20261128144428';
+const KFF_BUILD='20261128144540';
 async function checkBuild(){try{if(!/github\.io/.test(location.host))return;const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.b||j.b===KFF_BUILD)return;
   const safe=()=>!(typeof G!=='undefined'&&G&&G.running)&&!document.getElementById('dlv')&&!(typeof M3!=='undefined'&&M3)&&!window.LIVE_ON&&!document.querySelector('.veil');
   const go=()=>{try{save()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.includes('?')?'&':'?')+'v='+j.b)};
