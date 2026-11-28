@@ -5881,7 +5881,7 @@ async function hubStart(){if(HUB.mode!=='none'||!S.acct)return;HUB.mode='startin
         if(tp.startsWith(B+'inbox/')){HUB.deliver(Object.assign({},m,{to:HUB.id}));try{cl.publish(tp,'',{retain:true})}catch(e){}return}HUB.deliver(m)});
       HUB.emit=m=>{try{cl.publish(B+'all',JSON.stringify(Object.assign({from:HUB.id},m)))}catch(e){}};
       HUB.to=(id,m,keep)=>{HUB.emit(Object.assign({to:id},m));if(keep)try{cl.publish(B+'inbox/'+id+'/'+HUB.id+'_'+m.t,JSON.stringify(Object.assign({from:HUB.id},m)),{retain:true})}catch(e){}};
-      HUB.putUser=u=>{try{cl.publish(B+'user/'+HUB.id,JSON.stringify(u),{retain:true})}catch(e){}};hubBeat();return}}catch(e){}
+      HUB.putUser=u=>{try{cl.publish(B+'user/'+HUB.id,JSON.stringify(u),{retain:true})}catch(e){}};HUB.clearUser=id=>{if(!id||id===HUB.id)return;try{cl.publish(B+'user/'+id,'',{retain:true})}catch(e){}};hubBeat();return}}catch(e){}
   if('BroadcastChannel' in window){const bc=new BroadcastChannel('kff-hub'+(window.LSUF||''));HUB.mode='tabs';bc.onmessage=ev=>{const m=ev.data;if(m&&m.t==='user'){if(m.u.id!==HUB.id)HUB.users[m.u.id]=Object.assign(HUB.users[m.u.id]||{},m.u)}else HUB.deliver(m)};
     HUB.emit=m=>bc.postMessage(Object.assign({from:HUB.id},m));HUB.to=(id,m)=>HUB.emit(Object.assign({to:id},m));HUB.putUser=u=>bc.postMessage({t:'user',u});hubBeat()}}
 let HB=0;function hubBeat(){clearInterval(HB);const go=()=>{const u=hubSelf();HUB.putUser(u);HUB.emit({t:'pres',u})};go();HB=setInterval(go,20000)}
@@ -8421,8 +8421,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout
 /* 같은 번호 = 나: 계정 표시(ak)를 붙여 다른 기기의 나는 목록에서 숨기고, 친구 추가도 막기 */
 const myAk=()=>S.acct&&S.acct.ph&&S.pubAcct===S.acct.ph?S.pubId:null;
 {const _hsA=hubSelf;hubSelf=function(){const u=_hsA();const ak=myAk();if(ak)u.ak=ak;return u}}
-const isMe=u=>{if(!u)return false;const ak=myAk();return u.id===HUB.id||(ak&&(u.ak===ak||u.id===ak))||(!!u.nick&&u.nick===getNick()&&(u.look||'')===(hubSelf().look||'')&&(!u.ak||u.ak===ak))};
-function purgeMe(){Object.keys(HUB.users).forEach(k=>{if(isMe(HUB.users[k]))delete HUB.users[k]});const ak=myAk();if(S.friends&&S.friends.some(f=>f.id===HUB.id||(ak&&f.id===ak))){S.friends=S.friends.filter(f=>f.id!==HUB.id&&f.id!==ak);save()}if(S.freqIn)S.freqIn=S.freqIn.filter(f=>f.id!==HUB.id&&f.id!==ak)}
+const isMe=u=>{if(!u)return false;const ak=myAk();return u.id===HUB.id||(ak&&(u.ak===ak||u.id===ak))||(!!u.nick&&u.nick===getNick()&&(!u.ak||u.ak===ak))};
+const CLEARED=new Set();function purgeMe(){Object.keys(HUB.users).forEach(k=>{if(isMe(HUB.users[k])){delete HUB.users[k];if(k!==HUB.id&&!CLEARED.has(k)&&HUB.clearUser){CLEARED.add(k);HUB.clearUser(k)}}});const ak=myAk();if(S.friends&&S.friends.some(f=>f.id===HUB.id||(ak&&f.id===ak))){S.friends=S.friends.filter(f=>f.id!==HUB.id&&f.id!==ak);save()}if(S.freqIn)S.freqIn=S.freqIn.filter(f=>f.id!==HUB.id&&f.id!==ak)}
 setInterval(purgeMe,1500);
 {const _of2=openFriends;openFriends=function(...a){purgeMe();return _of2.apply(this,a)}}
 {const _ss2=serverSheet;serverSheet=function(...a){purgeMe();return _ss2.apply(this,a)}}
