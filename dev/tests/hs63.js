@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const SP=process.argv[2];
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:740}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/cdnjs.*three/,r=>r.fulfill({path:require('path').join(__dirname,'three.min.js'),contentType:'application/javascript'}));await p.route(/fonts|unpkg|emqx|hivemq|mosquitto|eclipse/,r=>r.abort());
+ await p.addInitScript(()=>{localStorage.setItem('kff_lang','ko');localStorage.setItem('kff.seen',String(Date.now()));localStorage.setItem('kfoodfight.ko.v2',JSON.stringify({acct:{ph:'z',tail:'1'},nick:'우정',tut:1,cash:1,att:{last:new Date().toDateString(),st:1},shops:[{uid:1,d:'yeomchang',st:0,name:'A'}],cur:1,home:'yeomchang'}))});
+ await p.goto('file://'+require('path').resolve(__dirname,'../../index.html'));await p.waitForTimeout(1200);const R=(f,a)=>p.evaluate(f,a);
+ await R(()=>hsStartAI(1));for(let k=0;k<5;k++){await R(()=>{if(hsMyTurn()){if(!HSW)hsStartTurnWork();hsDraw()}});await p.waitForTimeout(1300)}
+ const r=await R(()=>{const b=document.querySelector('#hshand .hst');b.click();return [hsMyTurn(),!!HSW,HSW&&HSW.sel.length]});console.log('tap',JSON.stringify(r));await R(()=>{const i=document.querySelector('.hschat input');i.value='안녕 @곰 사장님';hsChatSend('@곰 사장님 비밀이야');hsChatSend('다들 화이팅');HSG.hands.ai.push(...HSG.pool.splice(0,12));hsRender()});await p.waitForTimeout(1200);await p.screenshot({path:'hs63.png'});console.log(await R(()=>document.querySelector('.hschat .log').innerText));
+ console.log(errs.join('\n')||'no errors');await b.close()})();

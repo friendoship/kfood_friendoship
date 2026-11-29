@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const SP=process.argv[2];
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:740}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/cdnjs.*three/,r=>r.fulfill({path:require('path').join(__dirname,'three.min.js'),contentType:'application/javascript'}));await p.route(/fonts|unpkg|emqx|hivemq|mosquitto|eclipse/,r=>r.abort());
+ await p.addInitScript(()=>{localStorage.setItem('kff_lang','ko');localStorage.setItem('kff.seen',String(Date.now()));localStorage.setItem('kfoodfight.ko.v2',JSON.stringify({acct:{ph:'z',tail:'1'},nick:'우정',tut:1,cash:100000,att:{last:new Date().toDateString(),st:1},shops:[{uid:1,d:'bomun',st:1,name:'A'}],cur:1,home:'bomun'}))});
+ await p.goto('file://'+require('path').resolve(__dirname,'../../index.html'));await p.waitForTimeout(1500);const R=f=>p.evaluate(f);
+ await R(()=>{delete HUB.users.zz7;HUB.deliver({t:'liveinv',from:'zz7',to:HUB.id,nick:'빵또아',d:'bomun',u:{id:'zz7',nick:'빵또아',d:'bomun',shop:'빵또아 베이커리',live:1,v:33}})});await p.waitForTimeout(500);
+ await R(()=>{const w=document.querySelector('#whpop,.lvp,#lvp');w&&w.click()});await p.waitForTimeout(1200);
+ console.log('live screen',await R(()=>!!document.querySelector('.live')&&document.querySelector('.lshop').textContent));
+ await R(()=>{const i=document.getElementById('li');i.focus()});await p.waitForTimeout(300);console.log('typing',await R(()=>document.querySelector('.live').classList.contains('typing')));
+ console.log(errs.join('\n')||'no errors');await b.close()})();

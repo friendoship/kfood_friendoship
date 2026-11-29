@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const SP=process.argv[2];
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:740}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/cdnjs.*three/,r=>r.fulfill({path:require('path').join(__dirname,'three.min.js'),contentType:'application/javascript'}));await p.route(/fonts|unpkg|emqx|hivemq|mosquitto|eclipse/,r=>r.abort());
+ await p.addInitScript(()=>{localStorage.setItem('kff_lang','ko');localStorage.setItem('kff.seen',String(Date.now()));localStorage.setItem('kfoodfight.ko.v2',JSON.stringify({acct:{ph:'z',tail:'1'},nick:'우정',tut:1,cash:100000,energy:100,att:{last:new Date().toDateString(),st:1},shops:[{uid:1,d:'banpo',st:1,name:'A'}],cur:1,home:'banpo',m3d:{banpo:6}}))});
+ await p.goto('file://'+require('path').resolve(__dirname,'../../index.html'));await p.waitForTimeout(1500);const R=f=>p.evaluate(f);
+ await R(()=>{try{showPuzzle()}catch(e){console.log(e)}});await p.waitForTimeout(1500);await R(()=>closeSheet());
+ console.log(await R(()=>JSON.stringify({moves:M3&&M3.moves,goals:M3&&M3.goals.map(g=>g.t+g.n),imgsrc:(document.querySelector('#m3b img')||{}).src&&document.querySelector('#m3b img').src.slice(0,10)})));
+ await R(()=>{const el=document.querySelector('#m3b .m3c[data-x="2"][data-y="2"]');el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))});await p.waitForTimeout(200);
+ await p.screenshot({path:'pz.png'});
+ const t0=Date.now();await R(()=>{for(let i=0;i<20;i++)m3Render()});console.log('20 renders ms',Date.now()-t0);
+ await R(()=>document.querySelector('#m3g .m3goal').click());await p.waitForTimeout(300);await p.screenshot({path:'pzgoal.png'});
+ await R(()=>{closeSheet();pzWinCard('반포 푸드찡 Lv.1 클리어!',['★★★','💰 ₩28,730 · 인기 +2'],'banpo',1)});await p.waitForTimeout(1200);await p.screenshot({path:'pzwin.png'});
+ console.log(errs.join('\n')||'no errors');await b.close()})();

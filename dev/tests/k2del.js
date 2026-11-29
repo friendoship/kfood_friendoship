@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const SP=process.argv[2];
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:740}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/cdnjs.*three/,r=>r.fulfill({path:require('path').join(__dirname,'three.min.js'),contentType:'application/javascript'}));await p.route(/fonts|unpkg|emqx|hivemq|mosquitto|eclipse/,r=>r.abort());
+ await p.addInitScript(()=>{localStorage.setItem('kff_lang','ko');localStorage.setItem('kff.seen',String(Date.now()));localStorage.setItem('kfoodfight.ko.v2',JSON.stringify({acct:{ph:'z',tail:'1'},nick:'우정',tut:1,cash:100000,att:{last:new Date().toDateString(),st:1},shops:[{uid:1,d:'yeomchang',st:0,name:'A'}],cur:1,home:'yeomchang'}))});
+ await p.goto('file://'+require('path').resolve(__dirname,'../../index.html'));await p.waitForTimeout(1200);const R=f=>p.evaluate(f);
+ await R(()=>{showGame()});await p.waitForTimeout(1500);
+ await R(()=>{const t=ST().tools;K2.it=[t[t.length-1].id,t[t.length-1].id,t[0].id];k2Render();k2Improv()});
+ console.log('shelf',await R(()=>G.shelf.length));
+ await R(()=>document.querySelector('.k2slot.full').click());console.log('btn',await R(()=>document.querySelector('[data-c]').textContent));
+ await R(()=>document.querySelector('[data-c]').click());console.log('after',await R(()=>[G.shelf.length,document.querySelector('[data-c]').textContent]));
+ await R(()=>{G.t=G.dur||999;endDay()});await p.waitForTimeout(500);await p.screenshot({path:'k2end.png'});
+ await R(()=>document.querySelector('.veil .shx').click());await p.waitForTimeout(800);console.log('hub',await R(()=>[!!document.querySelector('.hub'),!!document.querySelector('.veil'),G&&G.running]));
+ console.log(errs.join('\n')||'no errors');await b.close()})();

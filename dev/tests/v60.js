@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');const SP=process.argv[2];
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:740}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/cdnjs.*three/,r=>r.fulfill({path:require('path').join(__dirname,'three.min.js'),contentType:'application/javascript'}));await p.route(/fonts|unpkg|emqx|hivemq|mosquitto|eclipse/,r=>r.abort());
+ await p.addInitScript(()=>{localStorage.setItem('kff_lang','ko');localStorage.setItem('kff.seen',String(Date.now()));localStorage.setItem('kfoodfight.ko.v2',JSON.stringify({acct:{ph:'z',tail:'1'},nick:'우정',tut:1,cash:100000,att:{last:new Date().toDateString(),st:1},shops:[{uid:1,d:'banpo',st:0,name:'A'},{uid:2,d:'bomun',st:2,name:'B',decor:['a','b']}],cur:1,home:'banpo',saju:{d:'1963-01-29',t:'',g:'f'}}))});
+ await p.goto('file://'+require('path').resolve(__dirname,'../../index.html'));await p.waitForTimeout(1500);const R=f=>p.evaluate(f);
+ await R(()=>showHub('banpo'));await p.waitForTimeout(1500);
+ console.log(await R(()=>[...document.querySelectorAll('.hubgrid > *')].filter(b=>b.style.display!=='none').map(b=>b.textContent.trim()).join(' | ')));
+ await R(()=>document.querySelector('.hubgrid').scrollIntoView());await p.screenshot({path:'grid.png'});
+ await R(()=>document.querySelector('.hrow .hs').click());await p.waitForTimeout(400);await p.screenshot({path:'mysh.png'});
+ await R(()=>openItems());await p.waitForTimeout(400);await p.screenshot({path:'items.png'});
+ await R(()=>document.querySelector('.ic').click());await p.waitForTimeout(300);await p.screenshot({path:'item1.png'});
+ await R(()=>{const L=[1,2];closeSheet();openWardrobe('hair')});await p.waitForTimeout(800);await p.screenshot({path:'ward.png'});
+ console.log(await R(()=>[xpAdd.toString().slice(0,60),interBonus({})]));
+ await R(()=>{closeSheet();S.look=Object.assign({},S.look,{style:'wavy'});});
+ console.log(errs.join('\n')||'no errors');await b.close()})();

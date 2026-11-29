@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const SP=process.argv[2];
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:740}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/cdnjs.*three/,r=>r.fulfill({path:require('path').join(__dirname,'three.min.js'),contentType:'application/javascript'}));await p.route(/fonts|unpkg|emqx|hivemq|mosquitto|eclipse/,r=>r.abort());
+ await p.addInitScript(()=>{localStorage.setItem('kff_lang','ko');localStorage.setItem('kff.seen',String(Date.now()));localStorage.setItem('kfoodfight.ko.v2',JSON.stringify({acct:{ph:'z',tail:'1'},nick:'우정',tut:1,cash:100000,att:{last:new Date().toDateString(),st:1},shops:[{uid:1,d:'bomun',st:1,name:'A'}],cur:1,home:'bomun'}))});
+ await p.goto('file://'+require('path').resolve(__dirname,'../../index.html'));await p.waitForTimeout(1500);const R=f=>p.evaluate(f);
+ await R(()=>quickTravelHub('jongno'));await p.waitForTimeout(400);await p.screenshot({path:'qt.png'});await R(()=>closeSheet());
+ await R(()=>showTown('bomun'));await p.waitForTimeout(3000);await R(()=>document.querySelectorAll('.veil').forEach(v=>v.remove()));
+ await R(()=>document.querySelector('#mini').click());await p.waitForTimeout(600);await p.screenshot({path:'bigmini.png'});await R(()=>closeSheet());
+ await R(()=>{const a=ANI.bomun.find(x=>x.shop==='밀거래');showRoom('bomun',{th:'cafe',n:a.shop,ani:a,foods:[a.food[0]],menu:[]})});await p.waitForTimeout(2000);
+ console.log(await R(()=>{try{const h=HUB.h.rpos;return [!!ROOM,RKEY,h&&h.length,!!ROOM.scene,!!ROOM.lab]}catch(e){return e.message}}));await R(()=>HUB.deliver({t:'rpos',from:'zz9',k:RKEY,x:1,z:2,nick:'탕후루장인',lk:''}));await R(()=>HUB.deliver({t:'rchat',from:'zz9',k:RKEY,nick:'탕후루장인',text:'건물 안에서도 보인다!'}));await p.waitForTimeout(800);
+ await p.screenshot({path:'room.png'});
+ await R(()=>roomMenuSheet(ANI.bomun.find(x=>x.shop==='밀거래')));await p.waitForTimeout(300);await R(()=>document.querySelector('.rmenu [data-i]').click());await p.waitForTimeout(300);await p.screenshot({path:'rmenu.png'});
+ console.log(await R(()=>JSON.stringify({peers:RPEER.size,stamp:S.stamp,menu:roomMenu(ANI.bomun.find(x=>x.shop==='밀거래')).map(m=>m[1])})));
+ console.log(errs.join('\n')||'no errors');await b.close()})();
