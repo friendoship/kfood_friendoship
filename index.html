@@ -8697,7 +8697,7 @@ function multiMqtt(lib,opts){const H={};const on=(ev,f,once)=>{(H[ev]=H[ev]||[])
 /* 계정 백업은 서버별로 따로 저장해야 하므로 원래 연결 사용 */
 accConn=function(url,lib){return new Promise(ok=>{let c;const fn=lib.__rawConnect||lib.connect;try{c=fn.call(lib,url,{clientId:'kffa_'+Math.random().toString(36).slice(2,10),clean:true,connectTimeout:5000,reconnectPeriod:0})}catch(e){ok(null);return}const t=setTimeout(()=>{try{c.end(true)}catch(e){}ok(null)},6500);c.once('connect',()=>{clearTimeout(t);ok(c)});c.once('error',()=>{clearTimeout(t);try{c.end(true)}catch(e){}ok(null)})})};
 /* ② 최신 버전 자동 적용 (카톡·사파리가 예전 화면을 기억해도) */
-const KFF_BUILD='20261130144419';
+const KFF_BUILD='20261201043005';
 async function checkBuild(){try{if(!/github\.io/.test(location.host))return;const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.b||j.b===KFF_BUILD)return;
   const safe=()=>!(typeof G!=='undefined'&&G&&G.running)&&!document.getElementById('dlv')&&!(typeof M3!=='undefined'&&M3)&&!window.LIVE_ON&&!document.querySelector('.veil')&&!(typeof HSG!=='undefined'&&HSG&&!HSG.winner)&&!(typeof HSR!=='undefined'&&HSR)&&!window._hsWait&&!document.querySelector('.hsg')&&!(typeof TOWN_ID!=='undefined'&&TOWN_ID);
   const go=()=>{try{save()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.includes('?')?'&':'?')+'v='+j.b)};
@@ -9442,6 +9442,15 @@ try{Object.assign(SVC,{school:['🏫','세화여고','store','#2f6fd6'],samgang:
      [[-5,-1],[5,-1]].forEach(([x,z])=>{B('#f4f6f9',x,1,z,1.4,2,.6,{transparent:true,opacity:.7});solid(x,z,1.5,.7);SP('💊',x,1.5,z+.35,.45);SP('🧴',x,.8,z+.35,.4)});
      person({hair:'#3a2a26',style:'short',c1:'#3b4a6b',c2:'#2a2630',pants:1,acc:['lanyard']},-2.5,1.8,2.6,{line:'회의실은 3층이에요~'});person({hair:'#7a4e3a',style:'long',c1:'#ffffff',c2:'#3b4a6b',acc:['lanyard']},2.6,1.2,-2.4,{line:'점심 뭐 먹지?'});
      SP('🪴',-6,.6,-4.4,.7);SP('🪴',6,.6,-4.4,.7)}});
+  SVC.cau=['🎓','중앙대학교','gallery','#2f6fd6'];SVC_D.dongjak=['cau','academy','realty','saju'];RPAL.cau={floor:['#b8916a','#a8815a'],wall:'#eef2f8',wain:'#2f6fd6',acc:'#2f6fd6',bg:'#141c2e',lamp:'#fff6e0'};
+  ROOM_EXTRA.cau=function(c){const {B,SP,person,textPlane,k,scene,solid,mesh,mat,spec}=c;c.title(['중앙대학교','🎓 흑석 캠퍼스 · 대형 강의실','오늘 강의: 외식 창업과 브랜딩']);
+    textPlane(['외식 창업과 브랜딩','3주차 · 동네 상권 분석','과제: 내 가게 메뉴 원가표'],0,2.3,-4.98,5.8,1.8,0,{bg:'#1f2f4f',fg:'#ffffff',border:'#c9a27a'});
+    const prof=person({hair:'#d9d4cf',style:'side',c1:'#3b4a6b',c2:'#2a2630',pants:1,glasses:'g'},0,-3.7,0,{tag:'👨‍🏫 교수님',line:'자, 오늘은 동네 상권 분석이에요. 사장님 가게도 예시로 볼까요?'});
+    prof.userData.act=()=>{if(talkMark('cau:'+new Date().toDateString())){try{const sh=curShop();if(sh)xpAdd(sh,4)}catch(e){}S.rep=(S.rep||0)+1;save();toast('🎓 강의 들었어요! 숙련도 +4 · 인기 +1')}else toast('🎓 오늘 강의는 이미 들었어요 · 내일 또 와요')};
+    const L=['흑석역 오르막 너무 힘들어요…','중앙도서관 자리 있어요?','시험 끝나고 흑석 컵밥 가자!','팀플 회의 몇 시야?','노들섬 가서 노을 보자~','학식 오늘 뭐 나와?'];
+    for(let r=0;r<3;r++){const z=-1.6+r*1.6,y=.1+r*.12;B('#a8815a',0,.7+r*.12,z,11,.08,.6);B('#6a4a36',0,.35+r*.12,z,11,.7,.1);solid(0,z,11.2,.7);
+      for(let q=0;q<4;q++){if((r+q)%3===2)continue;const x=-4.5+q*3;person({hair:['#2b2224','#3a2a26','#7a4e3a'][(r+q)%3],style:['short','long','pony','comma','bob','wavy'][(r*4+q)%6],c1:['#2f6fd6','#ffffff','#9fd88a','#c9b6ff'][q],c2:'#3b4a6b',pants:q%2,acc:q===1?['backpack']:[]},x,z+.55,Math.PI,{y,s:.85,seat:1,line:L[(r*4+q)%6]})}}
+    SP('🎓',-5.6,1.6,-4.4,.6);SP('📚',5.6,1.2,-4.4,.5);SP('💻',-2,1.2,-.9,.35)};
   ROOM_EXTRA.samgang=ROOM_EXTRA.office;ROOM_EXTRA.dkhq=ROOM_EXTRA.pharma;RPAL.samgang=RPAL.office;RPAL.dkhq=RPAL.pharma;
   {const _srB=showRoom;showRoom=function(id,spec,back){if(spec&&spec.svc==='samgang'&&!/7F/.test(spec.n||'')){spec=Object.assign({},spec,{n:'삼강빌딩 7F 온라인사업부'});setTimeout(()=>toast('🛗 엘리베이터 타고 7층 동국제약 온라인사업부 도착!'),400)}return _srB.call(this,id,spec,back)}}
 }catch(e){console.warn('v67',e)}
